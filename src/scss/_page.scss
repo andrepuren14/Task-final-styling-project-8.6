@@ -1,0 +1,30 @@
+@use "variables" as *;
+
+body,
+.page {
+  font-family: 'TTLakes', sans-serif;
+}
+
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  background-color: $color-bg;
+
+  @media (min-width: 1120px) {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: $color-bg;
+
+    @media (min-width: 1120px) {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}

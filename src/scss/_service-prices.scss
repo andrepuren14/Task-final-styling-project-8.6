@@ -1,0 +1,190 @@
+@use "variables" as *;
+
+.service-prices {
+  width: 100%;
+  padding: 24px 16px;
+
+  @media (min-width: 768px) {
+    padding: 24px;
+  }
+
+  @media (min-width: 1120px) {
+    padding: 32px;
+  }
+
+  &__header {
+    padding-top: 16px;
+    margin-bottom: 16px;
+    border-top: 1px solid $color-border-mint;
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      color: $color-text-muted;
+      text-transform: uppercase;
+    }
+  }
+
+  &__table-header {
+    display: none;
+
+    @media (min-width: 768px) {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 120px;
+      padding: 0 16px 12px;
+      font-size: 14px;
+      color: $color-text-muted;
+    }
+  }
+
+  &__slider {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  &__list {
+    display: flex;
+
+    @media (min-width: 768px) {
+      flex-direction: column;
+      background-color: $color-surface;
+      border-radius: 6px;
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background-color: $color-surface;
+    border-radius: 6px;
+
+    @media (min-width: 768px) {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 120px;
+      align-items: center;
+      border-bottom: 1px solid $color-border;
+      border-radius: 0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &__service,
+  &__price,
+  &__deadline {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: $color-text;
+
+    &::before {
+      font-size: 14px;
+      color: $color-text-muted;
+
+      @media (min-width: 768px) {
+        display: none;
+      }
+    }
+  }
+
+  &__service::before {
+    content: "Repair services";
+  }
+
+  &__price::before {
+    content: "Price";
+  }
+
+  &__deadline::before {
+    content: "Term";
+  }
+
+  &__action {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+
+    @media (min-width: 768px) {
+      position: static;
+      text-align: right;
+    }
+  }
+
+  &__order-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: $color-surface;
+    text-transform: uppercase;
+    background-color: $color-primary;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-right: 2px solid $color-surface;
+      border-bottom: 2px solid $color-surface;
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__vat {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: $color-text;
+  }
+
+  &__proposal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $color-text;
+    text-align: left;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-left: 4px;
+      border-right: 2px solid $color-primary;
+      border-bottom: 2px solid $color-primary;
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+  }
+
+  .swiper-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    margin-bottom: 24px;
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+}
