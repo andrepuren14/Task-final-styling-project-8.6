@@ -19,11 +19,14 @@ body,
   &__content {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    min-width: 0;
     min-height: 100vh;
     background-color: $color-bg;
 
     @media (min-width: 1120px) {
       flex: 1;
+      width: auto;
       min-width: 0;
     }
   }

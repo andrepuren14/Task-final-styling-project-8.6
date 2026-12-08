@@ -7,3 +7,10 @@
 @use "service-prices";
 @use "sections";
 @use "footer";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+

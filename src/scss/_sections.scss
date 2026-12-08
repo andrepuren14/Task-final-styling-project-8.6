@@ -53,11 +53,11 @@
   }
 
   &__actions {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
 
     @media (min-width: 1120px) {
-      display: flex;
-      align-items: center;
       gap: 32px;
     }
   }
@@ -94,7 +94,12 @@
   }
 
   &__text {
+    display: none;
     white-space: nowrap;
+
+    @media (min-width: 1120px) {
+      display: inline;
+    }
   }
 }
 
@@ -212,6 +217,16 @@
       border-right: 2px solid $color-accent;
       border-bottom: 2px solid $color-accent;
       transform: rotate(45deg);
+    }
+  }
+
+  &--expanded {
+    .about__description--screen--desktop {
+      display: block;
+    }
+
+    .about__expand-icon {
+      transform: rotate(-180deg);
     }
   }
 

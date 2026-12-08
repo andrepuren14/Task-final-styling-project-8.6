@@ -20,22 +20,13 @@
     border-bottom: none;
   }
 
-  &__left,
-  &__right {
+  &__left {
     display: flex;
     align-items: center;
     gap: 16px;
-  }
 
-  &__left {
     @media (min-width: 1120px) {
       display: none;
-    }
-  }
-
-  &__right {
-    @media (min-width: 1120px) {
-      gap: 32px;
     }
   }
 
@@ -50,71 +41,6 @@
     height: 40px;
   }
 
-  &__divider {
-    width: 2px;
-    height: 32px;
-    background-color: $color-border;
-    border-radius: 1px;
-
-    &--screen--tablet-up {
-      display: none;
-
-      @media (min-width: 768px) {
-        display: block;
-      }
-
-      @media (min-width: 1120px) {
-        display: none;
-      }
-    }
-  }
-
-  &__action {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-
-    &:hover {
-      opacity: 0.85;
-
-      .header__button {
-        transform: scale(1.08);
-      }
-    }
-
-    &:active .header__button {
-      transform: scale(0.95);
-    }
-
-    &--screen--tablet-only {
-      display: none;
-
-      @media (min-width: 768px) {
-        display: inline-flex;
-      }
-
-      @media (min-width: 1120px) {
-        display: none;
-      }
-    }
-  }
-
-  &__button-label {
-    display: none;
-    font-size: 16px;
-    font-weight: 500;
-    color: $color-text;
-
-    @media (min-width: 1120px) {
-      display: inline;
-    }
-  }
-
   &__button {
     display: flex;
     justify-content: center;
@@ -127,18 +53,6 @@
     border-radius: 50%;
     cursor: pointer;
     transition: transform 0.2s ease;
-
-    &--screen--tablet-up {
-      display: none;
-
-      @media (min-width: 768px) {
-        display: flex;
-      }
-
-      @media (min-width: 1120px) {
-        display: none;
-      }
-    }
   }
 
   &__button-icon {

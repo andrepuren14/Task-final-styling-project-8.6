@@ -4,6 +4,16 @@ import "../scss/style.scss";
   const brandsList = document.getElementById('brandsList');
   const toggleBtn = document.getElementById('toggleBtn');
   const toggleText = toggleBtn ? toggleBtn.querySelector('.toggle-btn__text') : null;
+  const aboutSection = document.querySelector('.about');
+  const readMoreBtn = document.querySelector('.about__expand-button');
+  const readMoreText = document.querySelector('.about__expand-text');
+
+  if (aboutSection && readMoreBtn && readMoreText) {
+    readMoreBtn.addEventListener('click', function () {
+      const isExpanded = aboutSection.classList.toggle('about--expanded');
+      readMoreText.textContent = isExpanded ? 'Show less' : 'Read more';
+    });
+  }
 
   let brandsSwiper = null;
   let equipmentSwiper = null;
@@ -75,6 +85,27 @@ import "../scss/style.scss";
           toggleText.textContent = 'Hide';
         } else {
           toggleText.textContent = 'Show All';
+        }
+      }
+    });
+  }
+
+  const equipmentList = document.getElementById('EquipmentList');
+  const toggleBtn2 = document.getElementById('toggleBtn2');
+  const toggleText2 = toggleBtn2
+    ? toggleBtn2.querySelector('.equipment-section__toggle-btn-text')
+    : null;
+
+  if (toggleBtn2 && equipmentList) {
+    toggleBtn2.addEventListener('click', function () {
+      equipmentList.classList.toggle('equipment-section__list--state--expanded');
+      toggleBtn2.classList.toggle('equipment-section__toggle-btn--state--active');
+
+      if (toggleText2) {
+        if (equipmentList.classList.contains('equipment-section__list--state--expanded')) {
+          toggleText2.textContent = 'Hide';
+        } else {
+          toggleText2.textContent = 'Show All';
         }
       }
     });

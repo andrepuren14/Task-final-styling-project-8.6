@@ -45,12 +45,12 @@
       &.swiper-wrapper {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        gap: 16px 24px;
         width: 100%;
         transform: none;
       }
 
-      &--state--expanded .equipment-section__item {
+      &--state--expanded .equipment-section__item:nth-child(n + 4) {
         display: flex;
       }
     }
@@ -58,6 +58,10 @@
     @media (min-width: 1120px) {
       &.swiper-wrapper {
         grid-template-columns: repeat(4, 1fr);
+      }
+
+      &--state--expanded .equipment-section__item:nth-child(n + 5) {
+        display: flex;
       }
     }
   }
